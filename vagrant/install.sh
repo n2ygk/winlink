@@ -5,7 +5,11 @@
 sed -i.bak -e 's/^#AddressFamily.*$/AddressFamily inet/' /etc/ssh/sshd_config
 systemctl reload sshd
 #wget -q https://github.com/la5nta/pat/releases/download/v0.19.2/pat_0.19.2_linux_amd64.deb
-wget -q https://github.com/la5nta/pat/releases/download/v1.0.1/pat_1.0.1_linux_amd64.deb
+#wget -q https://github.com/la5nta/pat/releases/download/v1.0.1/pat_1.0.1_linux_amd64.deb
+# revert due to overly strict security: https://github.com/la5nta/pat/issues/570
+#wget -q https://github.com/la5nta/pat/releases/download/v1.0.0/pat_1.0.0_linux_amd64.deb
+wget -q https://github.com/la5nta/pat/releases/download/v1.1.0/pat_1.1.0_linux_amd64.tar.gz
+
 dpkg -i pat*.deb
 apt-get update
 apt-get install -y xauth
